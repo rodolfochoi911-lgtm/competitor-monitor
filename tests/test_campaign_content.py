@@ -34,6 +34,27 @@ class CampaignContentTests(unittest.TestCase):
         for html in (self.ktm(amount='7,400'), self.ktm(summary='2만원 X 8개월')):
             self.assertIn('main_content', detect_changes(before, extract_campaign_body(html, KTM)))
 
+    def test_ktm_countdown_is_excluded_from_new_and_saved_campaign_bodies(self):
+        note = '*월 체감가 산정 기준 : 혜택 금액은 2만원 합산'
+        html = f'''<div class="c-board__content"><p>월 17,400원</p>
+        <div class="lastpang-countdown">
+            <div class="lastpang-countdown-bar">종료까지 D-DAY | 08 : 37</div>
+            <div class="lastpang-countdown-notice"><p>{note}</p></div>
+        </div><p>가입 마감 2026년 12월 8일 23:59</p></div>'''
+        current = extract_campaign_body(html, KTM)
+        self.assertEqual(f'월 17,400원\n{note}\n가입 마감 2026년 12월 8일 23:59',
+                         current['main_content'])
+
+        old = dict(current, main_content=current['main_content'].replace(note, f'| 17 : 40\n{note}'))
+        later = dict(old, main_content=old['main_content'].replace('17 : 40', '08 : 37'))
+        self.assertEqual({}, detect_changes(old, later))
+        self.assertEqual({}, detect_changes(old, current))
+
+        for edited in (html.replace('17,400원', '18,400원'), html.replace('23:59', '22:59'),
+                       html.replace('2만원 합산', '3만원 합산')):
+            change = detect_changes(old, extract_campaign_body(edited, KTM))['main_content']
+            self.assertEqual(current['main_content'], change['old'])
+
     def test_official_prmt_terms_are_not_removed(self):
         before = extract_regions(self.ktm(), KTM, region_text)
         self.assertTrue(before['_notice_complete'])

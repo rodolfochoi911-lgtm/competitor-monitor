@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 from promotion_noise import stable_text, is_error_title
 from monitor_exclusions import filter_snapshot
 
-MONITOR_VERSION = 4
+MONITOR_VERSION = 5
 
 
 def clean_text(value):
@@ -23,6 +23,15 @@ BODY_NOISE_RE = re.compile(
     r'^(?:조회\s*수\s*[:：]?\s*\d+|'
     r'(?:검색일|수집일|크롤링\s*시각|최종\s*수정일)\s*[:：]?.*)$',
     re.IGNORECASE,
+)
+
+# Older KTM snapshots store the timer as a separate line before the price note.
+KTM_SNAPSHOT_TIMER = re.compile(
+    r'^[ \t]*(?:종료까지[ \t]*\r?\n[ \t]*)?'
+    r'(?:D\s*[-−–]\s*(?:DAY|\d+)[ \t]*)?'
+    r'\|[ \t]*\d{1,2}[ \t]*[:：][ \t]*[0-5]\d[ \t]*\r?\n'
+    r'(?=[ \t]*\*월[ \t]+체감가[ \t]+산정[ \t]+기준)',
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -39,6 +48,8 @@ def detect_changes(old, new):
         if field == 'img':
             changed = before != after
         elif field == 'main_content':
+            before = KTM_SNAPSHOT_TIMER.sub('', before)
+            after = KTM_SNAPSHOT_TIMER.sub('', after)
             # Avoid alerting on a temporary empty extraction.
             changed = bool(before and after) and normalized_body(before) != normalized_body(after)
             if old.get('_content_version') != new.get('_content_version'):

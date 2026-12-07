@@ -35,7 +35,7 @@ def extract_campaign_body(html, url):
         # These named modules are site-wide banners, purchase navigation,
         # partner cards and related events. PRMT0007 contains real terms.
         remove += ['#PRMT0001', '#PRMT0015', '#PRMT0019', '#PRMT0017', '#PRMT0023',
-                   '.attention-box']
+                   '.attention-box', '.lastpang-countdown-bar']
     elif host == 'direct.lghellovision.net':
         remove += ['.noticeWrap', '.viewNotice']
     elif host == 'shop.tworld.co.kr':
