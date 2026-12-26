@@ -1,0 +1,5 @@
+{
+  "스카이라이프": "RuntimeError: 스카이라이프 p1 이벤트 링크 0건 — 동적 로딩 또는 일시 응답 이상 가능성",
+  "헬로모바일": "RuntimeError: 목록 페이지 로드 실패: 헬로모바일 p1",
+  "SK 7세븐모바일": "RuntimeError: 상세 수집 실패: https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a [TimeoutException: Message: timeout: Timed out receiving message from renderer: 29.640\n  (Session info: chrome=158.0.8127.0)\nStacktrace:\n#0 0x557fe400887a <unknown>\n#1 0x557fe37f3f75 <unknown>\n#2 0x557fe37e3e3d <unknown>\n#3 0x557fe37e3bae <unknown>\n#4 0x557fe37e218c <unknown>\n#5 0x557fe37e270f <unknown>\n#6 0x557fe37edd86 <unknown>\n#7 0x557fe37fee70 <unknown>\n#8 0x557fe3804bab <unknown>\n#9 0x557fe37e3027 <unknown>\n#10 0x557fe37e2d48 <unknown>\n#11 0x557fe37fed33 <unknown>\n#12 0x557fe3871c4c <unknown>\n#13 0x557fe382c147 <unknown>\n#14 0x557fe382b45e <unknown>\n#15 0x557fe382bf31 <unknown>\n#16 0x557fe3fca1ac <unknown>\n#17 0x557fe3fc89eb <unknown>\n#18 0x557fe3fb36d8 <unknown>\n#19 0x557fe3fc961a <unknown>\n#20 0x557fe3f9bfb9 <unknown>\n#21 0x557fe3ff1ff8 <unknown>\n#22 0x557fe3ff2195 <unknown>\n#23 0x557fe4007142 <unknown>\n#24 0x7fa4bbc9cb64 <unknown>\n#25 0x7fa4bbd29e8c <unknown>\n]"
+}
